@@ -28,19 +28,39 @@
 
     <main class="page">
 
-        <!-- En-tête -->
-        <header class="header">
-            <a href="#" class="logo">
-                <span class="logo-flower">✿</span>
-                Mon petit jardin
-            </a>
+    <!-- En-tête -->
+    <header class="header">
+        <a href="#" class="logo">
+            <span class="logo-flower">✿</span>
+            Mon petit jardin
+        </a>
 
-            <button class="settings-button"
-                    id="open-settings"
-                    aria-label="Ouvrir les réglages">
-                ⚙ Réglages
+        <nav class="header-navigation" aria-label="Navigation principale">
+            <button
+                type="button"
+                class="header-nav-button active"
+                id="show-pomodoro-button"
+            >
+                🍅 Pomodoro
             </button>
-        </header>
+
+            <button
+                type="button"
+                class="header-nav-button"
+                id="show-wheel-button"
+            >
+                🌸 Roue de la chance
+            </button>
+        </nav>
+
+        <button
+            class="settings-button"
+            id="open-settings"
+            aria-label="Ouvrir les réglages"
+        >
+            ⚙ Réglages
+        </button>
+    </header>
 
         <!-- Présentation -->
         <section class="intro">
@@ -53,6 +73,69 @@
             <p class="subtitle">
                 Respire, ralentis et laisse fleurir tes idées.
             </p>
+        </section>
+
+
+        <!-- Page de la roue de la chance -->
+        <section class="wheel-page" id="wheel-page" hidden>
+
+            <div class="wheel-intro">
+                <h2>La roue de la chance</h2>
+                <p>
+                    Laisse le hasard choisir ta prochaine petite mission 🌸
+                </p>
+            </div>
+
+            <div class="wheel-layout">
+
+                <!-- Roue -->
+                <div class="wheel-container">
+                    <canvas id="task-wheel" width="500" height="500"></canvas>
+
+                    <button
+                        type="button"
+                        class="wheel-center-button"
+                        id="spin-wheel-button"
+                        aria-label="Faire tourner la roue"
+                    >
+                        GO
+                    </button>
+
+                    <div class="wheel-pointer" aria-hidden="true">🍃</div>
+                </div>
+
+                <!-- Liste des tâches avec le design Pomodoro -->
+                <section class="task-card task-card-today wheel-task-card"
+                        aria-labelledby="wheel-tasks-heading">
+
+                    <div class="task-header">
+                        <p class="eyebrow">MES PRIORITÉS DU MOMENT</p>
+                        <h2 id="wheel-tasks-heading">À faire maintenant ✿</h2>
+                    </div>
+
+                    <p class="list-description">
+                        Choisis une mission et laisse la roue décider.
+                    </p>
+
+                    <button
+                        class="add-task-button"
+                        id="open-task-dialog-wheel"
+                        type="button"
+                    >
+                        ＋ Ajouter une tâche
+                    </button>
+
+                    <ul class="task-list" id="wheel-task-list"></ul>
+
+                    <p class="list-empty" id="wheel-task-empty">
+                        Rien à faire maintenant. Tu peux souffler.
+                    </p>
+
+                    <p class="task-summary" id="wheel-task-summary"></p>
+
+                </section>
+
+            </div>
         </section>
 
 
@@ -243,56 +326,93 @@
     </main>
 
 
-<!-- Fenêtre de création d'une tâche -->
-<dialog class="settings-dialog task-dialog" id="task-dialog">
-    <form id="task-form">
-        <div class="dialog-header">
-            <div>
-                <p class="eyebrow">UNE GRAINE À PLANTER</p>
-                <h2>Nouvelle tâche</h2>
+    <!-- Fenêtre de création d'une tâche -->
+    <dialog class="settings-dialog task-dialog" id="task-dialog">
+        <form id="task-form">
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">UNE GRAINE À PLANTER</p>
+                    <h2>Nouvelle tâche</h2>
+                </div>
+
+                <button type="button"
+                        class="close-button"
+                        id="close-task-dialog"
+                        aria-label="Fermer">×</button>
             </div>
 
-            <button type="button"
-                    class="close-button"
-                    id="close-task-dialog"
-                    aria-label="Fermer">×</button>
+            <p class="settings-description">
+                Découpe tes projets en petits pas réalisables.
+            </p>
+
+            <label class="task-form-label" for="task-title-input">
+                Titre de la tâche
+            </label>
+            <input class="task-title-input"
+                id="task-title-input"
+                name="title"
+                type="text"
+                maxlength="120"
+                placeholder="Ex. Préparer ma présentation"
+                required>
+
+            <label class="task-form-label" for="task-minutes-input">
+                Durée estimée de la tâche (en minutes)
+            </label>
+            <div class="task-sessions-field">
+                <input id="task-minutes-input"
+                    name="minutes"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="25"
+                    required>
+                <span>minutes</span>
+            </div>
+
+            <button type="submit" class="start-button save-button">
+                Ajouter à ma liste ♡
+            </button>
+        </form>
+    </dialog>
+
+    <!-- Résultat de la roue -->
+    <dialog class="settings-dialog" id="wheel-result-dialog">
+
+        <div class="dialog-header">
+            <div>
+                <p class="eyebrow">LA ROUE A CHOISI 🌸</p>
+                <h2>Ta prochaine mission</h2>
+            </div>
         </div>
 
-        <p class="settings-description">
-            Découpe tes projets en petits pas réalisables.
+        <p class="settings-description" id="wheel-result-task">
+            Ta tâche sélectionnée apparaîtra ici.
         </p>
 
-        <label class="task-form-label" for="task-title-input">
-            Titre de la tâche
-        </label>
-        <input class="task-title-input"
-               id="task-title-input"
-               name="title"
-               type="text"
-               maxlength="120"
-               placeholder="Ex. Préparer ma présentation"
-               required>
+        <p class="settings-description">
+            Souhaites-tu marquer cette tâche comme terminée ?
+        </p>
 
-        <label class="task-form-label" for="task-minutes-input">
-            Durée estimée de la tâche (en minutes)
-        </label>
-        <div class="task-sessions-field">
-            <input id="task-minutes-input"
-                name="minutes"
-                type="number"
-                min="1"
-                step="1"
-                value="25"
-                required>
-            <span>minutes</span>
+        <div class="wheel-result-actions">
+            <button
+                type="button"
+                class="wheel-keep-button"
+                id="wheel-keep-task"
+            >
+                Pas encore
+            </button>
+
+            <button
+                type="button"
+                class="start-button"
+                id="wheel-complete-task"
+            >
+                Oui, terminer ♡
+            </button>
         </div>
 
-        <button type="submit" class="start-button save-button">
-            Ajouter à ma liste ♡
-        </button>
-    </form>
-</dialog>
-
+    </dialog>
 
     <!-- Fenêtre des réglages -->
     <dialog class="settings-dialog" id="settings-dialog">
@@ -410,6 +530,8 @@
     <script src="js/planner.js"></script>
     <script src="js/tasks-data.js"></script>
     <script src="js/tasks-render.js"></script>
+    <script src="js/wheel.js"></script>
+    <script src="js/navigation.js"></script>
     <script src="js/task-dialog.js"></script>
 </body>
 

@@ -195,33 +195,15 @@ h1 span {
 	margin: 5px;
 }
 
-.task-list, .task-list-title {
+.task-list{
     list-style: none;
     padding: 0;
 }
 
-.task-item {
-    display: grid;
-	grid-template-columns: 6% 58% 27% 6%;
-	align-items: center;
-    gap: 10px;
-    padding: 5px 30px;
-}
 
 .task-item-first {
     background-color: var(--pink-light);
     border-radius: 5px;
-}
-
-.task-checkbox {
-	accent-color: var(--pink);
-}
-
-.task-item-sessions {
-    flex: 0 0 auto;
-    width: auto;
-    color: var(--muted);
-    font-size: 12px;
 }
 
 .task-delete-button {
@@ -1200,4 +1182,255 @@ h1 span {
 .task-item.is-dragging {
     opacity: 0.4;
     cursor: grabbing;
+}
+
+/* Navigation principale du bandeau */
+.header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.header-nav-button {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    background: var(--paper);
+    color: var(--brown);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.header-nav-button:hover {
+    background: var(--pink-light);
+    border-color: var(--pink);
+}
+
+.header-nav-button.active {
+    background: var(--pink-light);
+    border-color: var(--pink);
+    color: var(--pink-dark);
+}
+
+/* ==================================
+   ROUE DE LA CHANCE
+================================== */
+
+.wheel-page {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.wheel-intro {
+    margin-bottom: 30px;
+}
+
+.wheel-intro h2 {
+    color: var(--brown);
+    font-size: 28px;
+}
+
+.wheel-intro p {
+    color: var(--muted);
+}
+
+.wheel-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.1fr) minmax(300px, 0.9fr);
+    align-items: center;
+    gap: 35px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.wheel-container {
+    position: relative;
+    width: min(500px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+#task-wheel {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: 50%;
+    right: -24px;
+    transform: translateY(-50%);
+    font-size: 42px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Bouton au centre de la roue */
+
+.wheel-center-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 76px;
+    height: 76px;
+    border: 3px solid var(--pink);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--pink-dark);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wheel-center-button:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--pink-light);
+}
+
+.wheel-center-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Liste des tâches à côté de la roue */
+
+.wheel-task-card {
+    width: 100%;
+    text-align: left;
+}
+
+.wheel-task-card .task-list {
+    max-height: 430px;
+    overflow-y: auto;
+}
+
+.wheel-task-card .task-header {
+    margin-bottom: 10px;
+}
+
+/* Boutons du résultat */
+
+.wheel-result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.wheel-result-actions button {
+    min-height: 46px;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: normal;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 760px) {
+    .wheel-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .wheel-container {
+        width: min(430px, 90vw);
+    }
+
+    .wheel-task-card {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .wheel-pointer {
+        right: -15px;
+        font-size: 34px;
+    }
+}
+
+/* Masquer correctement les éléments portant l'attribut hidden */
+[hidden] {
+    display: none;
+}
+
+
+/* ==================================
+   FENÊTRE RÉSULTAT DE LA ROUE
+================================== */
+
+.wheel-result-dialog .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.wheel-result-dialog .dialog-header h2 {
+    font-size: 21px;
+}
+
+.wheel-result-task {
+    margin: 28px 0;
+    padding: 10px 0;
+    background: transparent;
+    color: var(--pink-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.wheel-result-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.wheel-result-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: normal;
+}
+
+.wheel-keep-button {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--brown);
+}
+
+.wheel-keep-button:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
+}
+
+.wheel-complete-button {
+    border: 1px solid var(--pink);
+    background: var(--pink);
+    color: var(--white);
+    box-shadow: 0 6px 15px rgba(190, 117, 132, 0.18);
+}
+
+.wheel-complete-button:hover {
+    background: var(--pink-dark);
 }

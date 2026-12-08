@@ -231,4 +231,5 @@ const remainingMinutes = nowTasks
         `Temps nécessaire restant : ${formatDuration(remainingMinutes)}`;
 
     renderPlanning();
+    renderWheel();
 }
