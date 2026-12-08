@@ -1,12 +1,13 @@
 # Mon pomodori fleuri
 
+
+### Amélioratoin à faire
+
 [] création du site web en local qui contient un pomodor.
-
-
-
-
-
-idée a mettre en place !*:
+- changer de la nom de roue:
+   - roue de la journée ?
+- page "roue de la chance" : dans le message de la tâche trouvé le titre doit etre "la tâche" et non "ta prochaine mission"
+-  page "roue de la chance" : dans "a faire maintenant ajouter les croix de suppression de tâche.
 - le nombre de fleur de mon pomodoro ne change pas quand je change le nombre de session dans les paramètres
 - ajouter quelque fleur sur "Mon jardin sur deux semaines"
 - dans "Mon jardin des deux semaines" ajouter sur chaque jours le temps prévisionnelles des choses lister
