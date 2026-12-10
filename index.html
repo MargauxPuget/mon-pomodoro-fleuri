@@ -400,6 +400,72 @@
                 Pas encore
             </button>
 
+            <button
+                type="button"
+                class="start-button"
+                id="wheel-complete-task"
+            >
+                Oui, terminer ♡
+            </button>
+        </div>
+
+    </dialog>
+
+    <!-- Fenêtre des réglages -->
+    <dialog class="settings-dialog" id="settings-dialog">
+
+        <form id="settings-form">
+
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">TON PETIT JARDIN</p>
+                    <h2>Personnalise ton rythme</h2>
+                </div>
+
+                <button type="button"
+                        class="close-button"
+                        id="close-settings"
+                        aria-label="Fermer les réglages">
+                    ×
+                </button>
+            </div>
+
+            <p class="settings-description">
+                Choisis les durées qui te conviennent.
+            </p>
+
+            <label class="setting-row">
+                <span>🍅 Concentration</span>
+
+                <span class="number-input">
+                    <input type="number"
+                           id="work-input"
+                           min="1"
+                           max="180"
+                           value="25"
+                           required>
+                    <span>min</span>
+                </span>
+            </label>
+
+            <label class="setting-row">
+                <span>☕ Petite pause</span>
+
+                <span class="number-input">
+                    <input type="number"
+                           id="short-input"
+                           min="1"
+                           max="60"
+                           value="5"
+                           required>
+                    <span>min</span>
+                </span>
+            </label>
+
+            <label class="setting-row">
+                <span>🌿 Grande pause</span>
+
+                <span class="number-input">
                     <input type="number"
                            id="long-input"
                            min="1"
@@ -445,6 +511,7 @@
         </form>
 
     </dialog>
+
 
     <!-- Zone de notification accessible -->
     <p class="visually-hidden"
